@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Knowledge Assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/dashboard/assets/style.css">
+<script src="/dashboard/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">&#128274;</span>
+    <div><h1>Secure Knowledge Assistant</h1><p class="sub">Team-scoped answers with citations</p></div></div>
+  <div class="keybar">
+    <label for="key-select">API key</label>
+    <select id="key-select">
+      <option value="">Select a key...</option>
+      <option value="hr_key">HR (hr_key)</option>
+      <option value="finance_key">Finance (finance_key)</option>
+      <option value="general_key">General (general_key)</option>
+      <option value="revoked_key">Revoked (revoked_key)</option>
+      <option value="__custom">Custom...</option>
+    </select>
+    <label for="key-custom" id="key-custom-label" hidden>Custom key</label>
+    <input id="key-custom" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key" hidden>
+    <button id="key-clear" type="button" class="ghost">Clear key</button>
+    <button id="theme-toggle" type="button" class="ghost" aria-label="Toggle dark and light theme">Theme</button>
+  </div>
+</header>
+<div id="key-status" class="keystatus" role="status" aria-live="polite">No key selected.</div>
+<nav class="tabs" role="tablist" aria-label="Dashboard panels">
+  <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true">Ask</button>
+  <button role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1">Sources</button>
+  <button role="tab" id="tab-audit" aria-controls="panel-audit" aria-selected="false" tabindex="-1">Audit log</button>
+  <button role="tab" id="tab-eval" aria-controls="panel-eval" aria-selected="false" tabindex="-1">Evaluation</button>
+  <button role="tab" id="tab-demo" aria-controls="panel-demo" aria-selected="false" tabindex="-1">Security demo</button>
+</nav>
+<main id="main">
+  <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" class="panel">
+    <form id="ask-form" class="card">
+      <h2>Ask a question</h2>
+      <label for="question">Question</label>
+      <textarea id="question" rows="4" maxlength="1000" required placeholder="For example: How many days of annual leave do I get?"></textarea>
+      <div class="row"><span id="q-count" class="muted">0 / 1000</span>
+        <button id="ask-btn" type="submit" class="primary">Ask</button></div>
+    </form>
+    <div id="ask-result" class="result" aria-live="polite"></div>
+  </section>
+
+  <section id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" class="panel" hidden>
+    <div class="card">
+      <div class="row"><h2 id="sources-title">Sources</h2><button id="sources-refresh" type="button" class="ghost">Refresh</button></div>
+      <div id="sources-body" aria-live="polite"></div>
+      <p class="muted small">Superseded document versions are hidden. The list is filtered on the server by your key.</p>
+    </div>
+  </section>
+
+  <section id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" class="panel" hidden>
+    <div class="card">
+      <div class="row"><h2>Recent audit events</h2><button id="audit-refresh" type="button" class="ghost">Refresh</button></div>
+      <div id="audit-body" aria-live="polite"></div>
+      <p class="muted small">Your team's events only. Raw questions and keys are never stored: only a hash and a length.</p>
+    </div>
+  </section>
+
+  <section id="panel-eval" role="tabpanel" aria-labelledby="tab-eval" class="panel" hidden>
+    <div class="card">
+      <div class="row"><h2>Evaluation results</h2><button id="eval-refresh" type="button" class="ghost">Refresh</button></div>
+      <div id="eval-body" aria-live="polite"></div>
+      <p class="muted small">Aggregates only. Question and answer text is not exposed here.</p>
+    </div>
+  </section>
+
+  <section id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" class="panel" hidden>
+    <div class="card">
+      <h2>Security demo</h2>
+      <p class="muted">Each scenario calls <code>POST /ask</code> like the Ask panel. Filtering happens on the server.</p>
+      <div class="row wrap">
+        <button type="button" class="demo-run" data-scn="cross">Cross-team question</button>
+        <button type="button" class="demo-run" data-scn="inject">Injection-style question</button>
+        <button type="button" class="demo-run" data-scn="badkey">Bad key</button>
+        <button type="button" id="demo-all" class="primary">Run all</button>
+      </div>
+    </div>
+    <div id="demo-body" class="demo-grid" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="foot muted small">Works offline. The key is sent only in the X-API-Key header and is never logged.</footer>
+</body>
+</html>

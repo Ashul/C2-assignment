@@ -7,6 +7,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# includes app/static/dashboard
 COPY app ./app
 COPY eval ./eval
 COPY scripts ./scripts

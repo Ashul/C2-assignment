@@ -79,12 +79,18 @@ def get_document_section(api_key: str | None, doc_id: str, section: str) -> dict
     return result or dict(NOT_FOUND)
 
 
+def visible_sources(team: str) -> list[dict]:
+    """Current documents visible to a team. Superseded versions are excluded by the store filter."""
+    seen = {}
+    for m in store.all_visible_metadata(team):
+        seen[(m["doc_id"], m["version"])] = {
+            "doc_id": m["doc_id"], "title": m["title"], "version": m["version"], "date": m["date"],
+            "team": m["team"], "status": "current"}
+    return sorted(seen.values(), key=lambda d: d["title"])
+
+
 def list_sources(api_key: str | None) -> dict:
     p = _auth(api_key, "list_sources")
-    seen = {}
-    for m in store.all_visible_metadata(p.team):
-        seen[(m["doc_id"], m["version"])] = {
-            "doc_id": m["doc_id"], "title": m["title"], "version": m["version"], "date": m["date"]}
-    docs = sorted(seen.values(), key=lambda d: d["title"])
+    docs = [{k: d[k] for k in ("doc_id", "title", "version", "date")} for d in visible_sources(p.team)]
     audit.log_event(p.team, p.key_id, "list_sources", "", "ok")
     return {"sources": docs}

@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     index_dir: str = "data/index"
     keystore_path: str = "data/keystore.json"
     log_path: str = "logs/audit.jsonl"
+    eval_results_dir: str = "eval/results"
 
     top_k: int = 5
     rerank: int = 1

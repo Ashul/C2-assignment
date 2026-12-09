@@ -78,6 +78,38 @@ docker compose up --build
 
 Note: Docker was not installed on the machine where this project was built, so `docker compose up` has not been run there. The entrypoint steps were run locally against a fresh index directory. See `.agents/tasks/ska/verification.md` in the workspace.
 
+## Dashboard
+
+Open `http://127.0.0.1:8000/dashboard` (same URL on port 8000 in Docker). It is plain HTML, CSS and JavaScript served by the API from `app/static/dashboard/`. There is no build step, no CDN, and it works offline. `GET /` redirects to it.
+
+| Panel | Calls |
+|---|---|
+| Ask | `POST /ask` |
+| Sources | `GET /sources` |
+| Audit log | `GET /audit/recent?limit=25` |
+| Evaluation | `GET /eval/latest` |
+| Security demo | `POST /ask` (cross-team, injection-style, and a bad key) |
+
+All data endpoints need `X-API-Key` and return `401 {"detail":"Unauthorized"}` for a missing, invalid or revoked key. The UI has no extra server path, so team filtering is the same as for any other client.
+
+- **Sources.** Built on the same logic as the MCP `list_sources` tool. Counts: general 5, finance 8, hr 8. The superseded leave policy v1 is never returned.
+- **Audit access rule.** A key sees only events of its own team. Events from failed auth (team `none`) are shown to nobody. Each event holds time, team, tool, outcome, a query hash prefix, the query length and a request id. Raw keys, key ids and question text are never returned, and legacy log lines that contain raw text are skipped.
+- **Evaluation.** Aggregates only (pass counts, hit@5, attack pass flags, chunking comparison, per-question pass flags). Question, answer and citation text from the result files is not exposed, because those files contain HR and finance content.
+- **Key handling.** The key is held in memory and mirrored to `sessionStorage` so a reload keeps it. It is sent only as the `X-API-Key` header, never put in a URL, and never logged. "Clear key" wipes it. The four dev keys are the documented placeholders and appear in `app.js`. Use "Custom" for real keys.
+- **Hardening.** The dashboard is served with a strict Content-Security-Policy (`default-src 'self'`), no inline scripts, and all server text is rendered with `textContent`.
+
+```bash
+curl -s -H 'X-API-Key: hr_key' http://127.0.0.1:8000/sources
+curl -s -H 'X-API-Key: hr_key' 'http://127.0.0.1:8000/audit/recent?limit=5'
+curl -s -H 'X-API-Key: general_key' http://127.0.0.1:8000/eval/latest
+```
+
+Restart the API (`scripts/serve.sh api`) after updating to pick up the new routes.
+
+### Screenshots
+
+Images are in `docs/`. `dashboard-ask.png`: header with key selector, theme toggle, tabs, a question box and a green answer card with a citation (title, section, version). `dashboard-sources.png`: table of the 8 documents visible to HR. `dashboard-audit.png`: recent HR events with outcome badges, hash and length. `dashboard-eval.png`: tiles (35/35, 9/9, hit@5 34/35, extra-key refusals 8/8), attack chips A1-A6, chunking table. `dashboard-demo.png`: three side-by-side cards (Refused, Refused, Blocked 401). `dashboard-mobile-dark.png`: single-column dark layout at 390 px.
+
 ## Use from an MCP client (for example Claude Desktop)
 
 HTTP: send the key as a header to `http://localhost:8001/mcp`:
