@@ -1,0 +1,9 @@
+.venv/
+.env
+data/index/
+data/keystore.json
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+eval/results/attacks-audit.jsonl

@@ -1,0 +1,60 @@
+# `docker compose up` starts the API (8000) and the MCP server (8001).
+# The index is built on first run into the shared ska_data volume. Models run in Ollama on the host.
+x-ska: &ska
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  environment: &ska-env
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-llama3.2:latest}
+    OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text}
+    HR_KEY: ${HR_KEY:-hr_key}
+    FINANCE_KEY: ${FINANCE_KEY:-finance_key}
+    GENERAL_KEY: ${GENERAL_KEY:-general_key}
+    REVOKED_KEY: ${REVOKED_KEY:-revoked_key}
+    KEY_PEPPER: ${KEY_PEPPER:-dev-pepper-change-me}
+    MIN_VECTOR_SIM: ${MIN_VECTOR_SIM:-0.62}
+    MIN_BM25: ${MIN_BM25:-5.0}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"   # needed on Linux; Docker Desktop already provides it
+  volumes:
+    - ska_data:/app/data/index
+    - ska_logs:/app/logs
+
+services:
+  api:
+    <<: *ska
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/healthz')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  mcp:
+    <<: *ska
+    command: ["python", "-m", "app.mcp_server.server", "--transport", "http", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    depends_on:
+      api:
+        condition: service_healthy   # api builds the index first, so it is built once
+
+  # Optional: run Ollama in a container instead of on the host (no GPU on macOS Docker).
+  # 1. Uncomment this service and the ollama_models volume.
+  # 2. Set OLLAMA_BASE_URL=http://ollama:11434 in .env
+  # 3. docker compose exec ollama ollama pull llama3.2 && docker compose exec ollama ollama pull nomic-embed-text
+  # ollama:
+  #   image: ollama/ollama
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_models:/root/.ollama
+
+volumes:
+  ska_data:
+  ska_logs:
+  # ollama_models:

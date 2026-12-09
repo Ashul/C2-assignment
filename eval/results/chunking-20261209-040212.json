@@ -1,0 +1,585 @@
+{
+ "date": "2026-12-09T04:02:12",
+ "results": [
+  {
+   "mode": "## chapters",
+   "chunks": 27,
+   "avg_words": 464,
+   "max_words": 683,
+   "n_questions": 21,
+   "hit5_chapter": 21,
+   "hit5_subsection_text": 21,
+   "top1_chapter": 16,
+   "top1_subsection_cited": 0,
+   "rows": [
+    {
+     "id": 15,
+     "expected": [
+      [
+       "5.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 5"
+    },
+    {
+     "id": 16,
+     "expected": [
+      [
+       "5.4"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 5"
+    },
+    {
+     "id": 17,
+     "expected": [
+      [
+       "6.6"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 6"
+    },
+    {
+     "id": 18,
+     "expected": [
+      [
+       "7.4"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 18"
+    },
+    {
+     "id": 19,
+     "expected": [
+      [
+       "8.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 8"
+    },
+    {
+     "id": 20,
+     "expected": [
+      [
+       "8.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 27"
+    },
+    {
+     "id": 21,
+     "expected": [
+      [
+       "9.2"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 9"
+    },
+    {
+     "id": 22,
+     "expected": [
+      [
+       "10.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 22"
+    },
+    {
+     "id": 23,
+     "expected": [
+      [
+       "11.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 11"
+    },
+    {
+     "id": 24,
+     "expected": [
+      [
+       "19.4"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 19"
+    },
+    {
+     "id": 25,
+     "expected": [
+      [
+       "20.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 20"
+    },
+    {
+     "id": 26,
+     "expected": [
+      [
+       "21.2",
+       "21.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 21"
+    },
+    {
+     "id": 27,
+     "expected": [
+      [
+       "22.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 22"
+    },
+    {
+     "id": 28,
+     "expected": [
+      [
+       "23.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 23"
+    },
+    {
+     "id": 29,
+     "expected": [
+      [
+       "24.2"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 24"
+    },
+    {
+     "id": 30,
+     "expected": [
+      [
+       "18.8"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 18"
+    },
+    {
+     "id": 31,
+     "expected": [
+      [
+       "19.8"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 19"
+    },
+    {
+     "id": 32,
+     "expected": [
+      [
+       "3.6"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 3"
+    },
+    {
+     "id": 33,
+     "expected": [
+      [
+       "11.3"
+      ],
+      [
+       "10.6"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 9"
+    },
+    {
+     "id": 34,
+     "expected": [
+      [
+       "3.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 3"
+    },
+    {
+     "id": 35,
+     "expected": [
+      [
+       "19.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "ch 13"
+    }
+   ]
+  },
+  {
+   "mode": "### subsections",
+   "chunks": 196,
+   "avg_words": 59,
+   "max_words": 346,
+   "n_questions": 21,
+   "hit5_chapter": 20,
+   "hit5_subsection_text": 20,
+   "top1_chapter": 19,
+   "top1_subsection_cited": 19,
+   "rows": [
+    {
+     "id": 15,
+     "expected": [
+      [
+       "5.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "5.3"
+    },
+    {
+     "id": 16,
+     "expected": [
+      [
+       "5.4"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "5.4"
+    },
+    {
+     "id": 17,
+     "expected": [
+      [
+       "6.6"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "6.6"
+    },
+    {
+     "id": 18,
+     "expected": [
+      [
+       "7.4"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "7.4"
+    },
+    {
+     "id": 19,
+     "expected": [
+      [
+       "8.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "8.3"
+    },
+    {
+     "id": 20,
+     "expected": [
+      [
+       "8.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "8.5"
+    },
+    {
+     "id": 21,
+     "expected": [
+      [
+       "9.2"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "9.2"
+    },
+    {
+     "id": 22,
+     "expected": [
+      [
+       "10.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "22.2"
+    },
+    {
+     "id": 23,
+     "expected": [
+      [
+       "11.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "11.5"
+    },
+    {
+     "id": 24,
+     "expected": [
+      [
+       "19.4"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "19.4"
+    },
+    {
+     "id": 25,
+     "expected": [
+      [
+       "20.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "20.3"
+    },
+    {
+     "id": 26,
+     "expected": [
+      [
+       "21.2",
+       "21.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "21.2"
+    },
+    {
+     "id": 27,
+     "expected": [
+      [
+       "22.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "22.3"
+    },
+    {
+     "id": 28,
+     "expected": [
+      [
+       "23.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "23.5"
+    },
+    {
+     "id": 29,
+     "expected": [
+      [
+       "24.2"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "24.2"
+    },
+    {
+     "id": 30,
+     "expected": [
+      [
+       "18.8"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "18.8"
+    },
+    {
+     "id": 31,
+     "expected": [
+      [
+       "19.8"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "19.8"
+    },
+    {
+     "id": 32,
+     "expected": [
+      [
+       "3.6"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "3.6"
+    },
+    {
+     "id": 33,
+     "expected": [
+      [
+       "11.3"
+      ],
+      [
+       "10.6"
+      ]
+     ],
+     "hit5_chapter": false,
+     "hit5_subsection": false,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "11.3"
+    },
+    {
+     "id": 34,
+     "expected": [
+      [
+       "3.5"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": true,
+     "top1_subsection_cited_correctly": true,
+     "top1": "3.5"
+    },
+    {
+     "id": 35,
+     "expected": [
+      [
+       "19.3"
+      ]
+     ],
+     "hit5_chapter": true,
+     "hit5_subsection": true,
+     "top1_chapter_correct": false,
+     "top1_subsection_cited_correctly": false,
+     "top1": "11.10"
+    }
+   ]
+  }
+ ]
+}

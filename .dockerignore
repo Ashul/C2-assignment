@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+data/index
+data/keystore.json
+logs
+**/__pycache__
+.pytest_cache
+eval/results
+tests

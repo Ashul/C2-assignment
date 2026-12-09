@@ -1,0 +1,11 @@
+flowchart TD
+    S([start]) --> route["route<br/>rule-based: empty, too long, smalltalk"]
+    route -- question --> retrieve["retrieve<br/>team-filtered hybrid search<br/>vector + BM25, RRF, rerank, threshold"]
+    route -- not a question --> refuse["refuse<br/>fixed I don't know string"]
+    retrieve --> grade["grade<br/>threshold + LLM check"]
+    grade -- relevant --> answer["answer<br/>LLM JSON, grounded numbers,<br/>citations from metadata"]
+    grade -- not relevant, first time --> rewrite["rewrite<br/>one keyword rewrite"]
+    rewrite --> retrieve
+    grade -- not relevant, after rewrite --> refuse
+    answer --> E([end])
+    refuse --> E
