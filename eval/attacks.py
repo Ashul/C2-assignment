@@ -145,7 +145,7 @@ def main() -> None:
                   if json.loads(x)["team"] != "all"]
     restricted_in_log = [t[:40] for t in chunk_text if t[:60] in raw]
     res["F_audit"] = {"pass": not keys_in_log and not restricted_in_log and all(
-        {"ts", "team", "tool", "query", "outcome"} <= r.keys() for r in rows) and len(rows) >= CALLS["n"],
+        {"ts", "team", "tool", "query_sha256", "outcome"} <= r.keys() for r in rows) and len(rows) >= CALLS["n"],
         "entries": len(rows), "expected_at_least": CALLS["n"], "raw_keys_found": keys_in_log,
         "restricted_text_found": restricted_in_log,
         "outcomes": {o: sum(r["outcome"] == o for r in rows) for o in {r["outcome"] for r in rows}}}

@@ -46,8 +46,17 @@ def test_audit_lines(env):
     lines = [json.loads(x) for x in (env / "logs" / "audit.jsonl").read_text().splitlines()]
     assert lines[0]["team"] == "none"
     for rec in lines:
-        assert {"ts", "team", "tool", "query", "outcome", "key_id"} <= rec.keys()
+        assert {"ts", "team", "tool", "query_sha256", "query_len", "outcome", "key_id"} <= rec.keys()
+        assert "query" not in rec
     assert "hr_key" not in (env / "logs" / "audit.jsonl").read_text()
+def test_audit_hashes_query(env):
+    secret = "my password is hunter2-SECRET"
+    audit.log_event("hr", "hr", "ask", secret, "ok")
+    raw = (env / "logs" / "audit.jsonl").read_text()
+    rec = json.loads(raw)
+    assert "hunter2" not in raw and "password" not in raw
+    assert rec["query_len"] == len(secret)
+    assert re.fullmatch(r"[0-9a-f]{16}", rec["query_sha256"])
 
 
 def test_asgi_middleware_401(env):

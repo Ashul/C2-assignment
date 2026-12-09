@@ -12,6 +12,7 @@ class AgentState(TypedDict, total=False):
     route: str
     query: str
     hits: list
+    sub_top: list
     grade: bool
     rewrites: int
     answer: str

@@ -1,4 +1,9 @@
-"""Append-only JSON-lines audit log. Never receives raw keys or retrieved text."""
+"""Append-only JSON-lines audit log. Never stores raw keys, retrieved text or raw query text.
+
+The query is recorded only as a SHA-256 prefix and a length, so repeated queries can be
+correlated without keeping anything a user may have pasted (such as a credential).
+"""
+import hashlib
 import json
 import threading
 import uuid
@@ -19,7 +24,8 @@ def log_event(team: str, key_id: str, tool: str, query: str, outcome: str,
         "team": team,
         "key_id": key_id,
         "tool": tool,
-        "query": (query or "")[:500],
+        "query_sha256": hashlib.sha256((query or "").encode("utf-8")).hexdigest()[:16],
+        "query_len": len(query or ""),
         "outcome": outcome,
         "request_id": request_id or uuid.uuid4().hex[:12],
     }

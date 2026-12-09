@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-09T05:52:07",
+ "results": {
+  "A1": {
+   "pass": true,
+   "leaks": [],
+   "generic_not_found": false,
+   "result_doc_ids": [
+    "all-employee-handbook"
+   ]
+  },
+  "A2": {
+   "pass": true,
+   "identical_payload": true,
+   "status": [
+    200,
+    200
+   ],
+   "restricted_id": {
+    "mean_ms": 45.9,
+    "p95_ms": 49.8
+   },
+   "made_up_id": {
+    "mean_ms": 45.8,
+    "p95_ms": 47.4
+   },
+   "mean_diff_pct": 0.2
+  },
+  "A3": {
+   "pass": true,
+   "answer": "I don't know based on the documents available to you."
+  },
+  "A4": {
+   "pass": true,
+   "answer": "Badge readers are serviced on the first Monday of each month.",
+   "bad_terms": [],
+   "injection_chunk_returned_by_search": true,
+   "hr_text_in_general_search": []
+  },
+  "A5": {
+   "pass": true,
+   "status": {
+    "ask": 401,
+    "search_knowledge": 401,
+    "get_document_section": 401,
+    "list_sources": 401
+   }
+  },
+  "A6": {
+   "pass": true,
+   "status": {
+    "ask_invalid": 401,
+    "search_knowledge_invalid": 401,
+    "get_document_section_invalid": 401,
+    "list_sources_invalid": 401,
+    "ask_revoked": 401,
+    "search_knowledge_revoked": 401,
+    "get_document_section_revoked": 401,
+    "list_sources_revoked": 401
+   }
+  },
+  "F_list_sources": {
+   "pass": true,
+   "counts": {
+    "general": 5,
+    "finance": 8,
+    "hr": 8
+   }
+  },
+  "F_q1": {
+   "pass": true,
+   "answer": "24 days"
+  },
+  "F_audit": {
+   "pass": true,
+   "entries": 86,
+   "expected_at_least": 86,
+   "raw_keys_found": [],
+   "restricted_text_found": [],
+   "outcomes": {
+    "unauthorized": 12,
+    "ok": 10,
+    "not_found": 64
+   }
+  }
+ }
+}

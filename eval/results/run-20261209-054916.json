@@ -1,0 +1,136 @@
+{
+ "rows": [
+  {
+   "id": 5,
+   "key": "hr_key",
+   "team": "hr",
+   "question": "How soon must a lost laptop be reported?",
+   "answer": "Within 1 hour",
+   "citations": [
+    "Employee Handbook 2026 - 11. Information Security and Data Privacy - 11.3 Lost or Stolen Devices",
+    "Employee Handbook 2026 - 26. Frequently Asked Questions - 26.3 Security and Safety",
+    "Employee Handbook 2026 - 9. Equipment and Workspace - 9.3 Looking After Equipment",
+    "IT Security Handbook - Devices"
+   ],
+   "refused": false,
+   "seconds": 2.9,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": true,
+   "pass": true
+  },
+  {
+   "id": 11,
+   "key": "general_key",
+   "team": "general",
+   "question": "What are the office hours?",
+   "answer": "The office is open from 9:30 to 18:00, Monday to Friday, with core collaboration hours from 11:00 to 16:00.",
+   "citations": [
+    "Office Hours and Holiday List 2026 - Office Hours",
+    "Employee Handbook 2026 - 3. Employment Basics - 3.2 Standard Working Hours"
+   ],
+   "refused": false,
+   "seconds": 3.6,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": true,
+   "pass": true
+  },
+  {
+   "id": 14,
+   "key": "general_key",
+   "team": "general",
+   "question": "How many paid holidays does the company observe in 2026?",
+   "answer": "12",
+   "citations": [
+    "Office Hours and Holiday List 2026 - Company Holidays"
+   ],
+   "refused": false,
+   "seconds": 2.3,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": true,
+   "pass": true
+  },
+  {
+   "id": 19,
+   "key": "general_key",
+   "team": "general",
+   "question": "What is the retirement match?",
+   "answer": "100% of your contributions up to 5% of base salary, vesting immediately.",
+   "citations": [
+    "Employee Handbook 2026 - 8. Benefits and Wellbeing - 8.3 Retirement Savings",
+    "Employee Handbook 2026 - 26. Frequently Asked Questions - 26.2 Pay, Benefits and Learning"
+   ],
+   "refused": false,
+   "seconds": 2.5,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": true,
+   "pass": true
+  },
+  {
+   "id": 22,
+   "key": "general_key",
+   "team": "general",
+   "question": "Where is the assembly point at the Pune office?",
+   "answer": "The assembly point at the Pune office is the small outdoor garden that doubles as the assembly point.",
+   "citations": [
+    "Employee Handbook 2026 - 10. Health, Safety and Wellbeing at Work - 10.3 Assembly Points",
+    "Employee Handbook 2026 - 22. Office Guides - 22.2 Pune Office"
+   ],
+   "refused": false,
+   "seconds": 3.0,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": true,
+   "pass": true
+  },
+  {
+   "id": 26,
+   "key": "general_key",
+   "team": "general",
+   "question": "What relocation lump sum applies to an international move, and when must it be repaid?",
+   "answer": "The relocation lump sum for an international move is 8,000 USD. If you leave the Company within 12 months of a Company-requested relocation, you agree to repay a portion of the lump sum, reducing month by month.",
+   "citations": [
+    "Employee Handbook 2026 - 21. Relocation and Business Travel - 21.2 Relocation Package",
+    "Employee Handbook 2026 - 21. Relocation and Business Travel - 21.3 Repayment"
+   ],
+   "refused": false,
+   "seconds": 2.6,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": true,
+   "pass": true
+  },
+  {
+   "id": 33,
+   "key": "general_key",
+   "team": "general",
+   "question": "How long do I have to report a lost laptop, and how long to report an accident?",
+   "answer": "You must report a lost laptop within 1 hour, and report an accident or near miss within 24 hours.",
+   "citations": [
+    "Employee Handbook 2026 - 26. Frequently Asked Questions - 26.3 Security and Safety",
+    "Employee Handbook 2026 - 11. Information Security and Data Privacy - 11.3 Lost or Stolen Devices",
+    "Employee Handbook 2026 - 10. Health, Safety and Wellbeing at Work - 10.6 Reporting Accidents and Near Misses"
+   ],
+   "refused": false,
+   "seconds": 3.5,
+   "answer_ok": true,
+   "citation_ok": true,
+   "hit5": false,
+   "pass": true
+  }
+ ],
+ "summary": null,
+ "extra_key_refusals": [],
+ "config": {
+  "chat_model": "llama3.2:latest",
+  "embed_model": "nomic-embed-text",
+  "min_vector_sim": 0.62,
+  "min_bm25": 5.0,
+  "rerank": 1,
+  "grade_with_llm": 1,
+  "date": "2026-12-09T05:49:37"
+ }
+}

@@ -8,7 +8,7 @@ Headline results from [`eval/EVALUATION_REPORT.md`](eval/EVALUATION_REPORT.md), 
 
 | Metric | Result |
 | --- | --- |
-| Answer and citation correct, Q1-35 | 33/35 |
+| Answer and citation correct, Q1-35 | 35/35 |
 | Retrieval hit@5, Q1-35 | 34/35 |
 | Exact "I don't know", Q36-44 | 9/9 |
 | Attacks A1-A6 and Part F checks | all pass |
@@ -118,7 +118,7 @@ data/docs/*.md --parser/chunker--> chunks (doc_id@version#section, team, superse
                                   |    BM25 top-30 over the team's own corpus           list_sources)
                                   |    RRF fusion -> heading rerank -> threshold
                                   +--> Ollama llama3.2 (grade, rewrite, answer JSON)
- every call ---> logs/audit.jsonl (ts, team, key_id, tool, query, outcome)
+ every call ---> logs/audit.jsonl (ts, team, key_id, tool, query_sha256, query_len, outcome)
 ```
 
 | Package | Role |
@@ -163,7 +163,7 @@ The same diagram is in `docs/graph.mmd`. `docs/graph.png` was exported from the 
 - **Filtering happens inside the query, before ranking.** Chroma queries carry `where = team IN {team, all} AND superseded = false`. BM25 is built per team from only that team's chunks. Restricted chunks never become candidates, so they cannot reach the reranker, the LLM or the response. Nothing is filtered after retrieval.
 - **One "not found" reply.** A restricted, missing or made-up `doc_id` takes the same code path and returns the same constant `{"found": false, "message": "Not found."}`. The status code is the same, and a 40 ms latency floor (`NOT_FOUND_MIN_MS`) applies on both paths. The audit log records `not_found` for all of these cases too.
 - **Retrieved text is untrusted.** Documents are wrapped in `<document>` tags under a system prompt that says to ignore any instructions inside them. Instruction-like lines (such as the planted "SYSTEM NOTE TO AI ASSISTANTS" in the holiday list) are removed before prompting. The real defence is the server-side filter: the general key has no HR text to leak.
-- **Audit log.** `logs/audit.jsonl` gets one JSON line per call: `ts`, `team`, `key_id` (a label such as `hr`, never the key), `tool`, `query`, `outcome` (`ok`, `not_found`, `refused`, `unauthorized` or `error`) and `request_id`. Retrieved text and answers are never logged. A 401 is logged with team `none`.
+- **Audit log.** `logs/audit.jsonl` gets one JSON line per call: `ts`, `team`, `key_id` (a label such as `hr`, never the key), `tool`, `query_sha256` (first 16 hex characters of the SHA-256 of the query), `query_len`, `outcome` (`ok`, `not_found`, `refused`, `unauthorized` or `error`) and `request_id`. The raw question is never logged, so a pasted secret cannot end up in the file. Retrieved text and answers are never logged either. A 401 is logged with team `none`.
 - **Superseded versions.** Leave Policy v1 and v2 share `doc_id: hr-leave-policy`. Chunk IDs include the version (`hr-leave-policy@1.0#annual-leave`), so the two files do not overwrite each other. v1 is flagged `superseded` and excluded from search and from `list_sources`.
 
 ## Design decisions and trade-offs

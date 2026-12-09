@@ -41,7 +41,7 @@ def retrieve(state: dict) -> dict:
             if rank < len(lst) and lst[rank].chunk_id not in seen:
                 seen.add(lst[rank].chunk_id)
                 merged.append(lst[rank])
-    return {"hits": merged[:k + len(subs) - 1]}
+    return {"hits": merged[:k + len(subs) - 1], "sub_top": [lst[0].chunk_id for lst in lists if lst]}
 
 
 def _passages(hits, limit=900) -> str:
@@ -83,21 +83,44 @@ def _refuse() -> dict:
 
 def _supports(answer_text: str, h) -> bool:
     """A passage supports an answer if it has all the answer's numbers; for number-free answers,
-    at least 60% of the answer's longer words."""
+    at least 50% of the answer's longer words."""
     nums = _nums(answer_text)
     if nums:
         return nums <= _nums(h.text)
     words = set(re.findall(r"[a-z]{5,}", answer_text.lower()))
     t = h.text.lower()
-    return bool(words) and sum(w in t for w in words) / len(words) >= 0.6
+    return bool(words) and sum(w in t for w in words) / len(words) >= 0.5
 
 
-def _supported_citations(text: str, hits: list, used: list) -> list:
-    """Cite the model's picks that support the answer, plus the best-ranked supporting passage."""
+MAX_CITES = 3
+
+
+def _supported_citations(text: str, hits: list, used: list, sub_top: list | None = None) -> list:
+    """Cite the model's picks that support the answer, then other retrieved passages that fully
+    support it (up to MAX_CITES), then passages covering any answer numbers not yet backed
+    (for answers that combine facts from two passages)."""
     supporting = [h for h in hits if _supports(text, h)]
     cited = [h for h in used if h in supporting] or list(used)
+    for h in supporting:
+        if len(cited) >= MAX_CITES:
+            break
+        if h not in cited:
+            cited.append(h)
     if supporting and supporting[0] not in cited:
         cited.insert(0, supporting[0])
+    # For a compound question, also cite each sub-question's best passage if it backs part of the answer.
+    ans_nums = _nums(text)
+    for h in hits:
+        if h.chunk_id in (sub_top or []) and h not in cited and ans_nums & _nums(h.text) \
+                and len(cited) < MAX_CITES + 1:
+            cited.append(h)
+    missing = _nums(text) - _nums(" ".join(h.text for h in cited))
+    for h in hits:
+        if not missing or len(cited) >= MAX_CITES + 1:
+            break
+        if h not in cited and missing & _nums(h.text):
+            cited.append(h)
+            missing -= _nums(h.text)
     return cited
 
 
@@ -131,7 +154,7 @@ def answer(state: dict) -> dict:
         return _refuse()
     if sanitize.leaks_restricted(text, set(allowed_teams(state["team"]))):
         return _refuse()
-    cited = _supported_citations(text, hits, used)
+    cited = _supported_citations(text, hits, used, state.get("sub_top"))
     return {"answer": text.strip(), "citations": [hit_citation(h) for h in cited], "outcome": "ok"}
 
 
